@@ -1,8 +1,8 @@
 {
-  "name": "@minimal/material-kit-react",
-  "author": "minimals.cc",
+  "name": "web-financeiro",
+  "author": "marco.silva0",
   "licence": "MIT",
-  "version": "3.0.0",
+  "version": "1.0.0",
   "private": false,
   "type": "module",
   "scripts": {

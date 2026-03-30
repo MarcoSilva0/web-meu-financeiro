@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
+import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
@@ -11,18 +12,48 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { useRouter } from 'src/routes/hooks';
 
+import { useAuth } from 'src/contexts/auth-context';
+
 import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
 export function SignInView() {
   const router = useRouter();
+  const { login, isLoading } = useAuth();
 
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSignIn = useCallback(() => {
-    router.push('/');
-  }, [router]);
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+  });
+
+  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    setError('');
+  }, []);
+
+  const handleSignIn = useCallback(async () => {
+    if (!formData.email.trim()) {
+      setError('E-mail é obrigatório');
+      return;
+    }
+
+    if (!formData.password) {
+      setError('Senha é obrigatória');
+      return;
+    }
+
+    try {
+      await login(formData.email, formData.password);
+      router.push('/');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao entrar');
+    }
+  }, [formData, login, router]);
 
   const renderForm = (
     <Box
@@ -32,11 +63,19 @@ export function SignInView() {
         flexDirection: 'column',
       }}
     >
+      {error && (
+        <Alert severity="error" sx={{ mb: 3, width: '100%' }}>
+          {error}
+        </Alert>
+      )}
+
       <TextField
         fullWidth
         name="email"
-        label="Email address"
-        defaultValue="hello@gmail.com"
+        label="E-mail"
+        value={formData.email}
+        onChange={handleInputChange}
+        disabled={isLoading}
         sx={{ mb: 3 }}
         slotProps={{
           inputLabel: { shrink: true },
@@ -44,14 +83,16 @@ export function SignInView() {
       />
 
       <Link variant="body2" color="inherit" sx={{ mb: 1.5 }}>
-        Forgot password?
+        Esqueceu a senha?
       </Link>
 
       <TextField
         fullWidth
         name="password"
-        label="Password"
-        defaultValue="@demo1234"
+        label="Senha"
+        value={formData.password}
+        onChange={handleInputChange}
+        disabled={isLoading}
         type={showPassword ? 'text' : 'password'}
         slotProps={{
           inputLabel: { shrink: true },
@@ -75,8 +116,9 @@ export function SignInView() {
         color="inherit"
         variant="contained"
         onClick={handleSignIn}
+        disabled={isLoading}
       >
-        Sign in
+        {isLoading ? 'Entrando...' : 'Entrar'}
       </Button>
     </Box>
   );
@@ -100,7 +142,7 @@ export function SignInView() {
           }}
         >
           Don’t have an account?
-          <Link variant="subtitle2" sx={{ ml: 0.5 }}>
+          <Link href="/register" variant="subtitle2" sx={{ ml: 0.5 }}>
             Get started
           </Link>
         </Typography>
@@ -111,7 +153,7 @@ export function SignInView() {
           variant="overline"
           sx={{ color: 'text.secondary', fontWeight: 'fontWeightMedium' }}
         >
-          OR
+          OU
         </Typography>
       </Divider>
       <Box

@@ -1,0 +1,1432 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSessionDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Registrar novo usuário",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSessionDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Credenciais inválidas"
+          }
+        },
+        "summary": "Autenticar usuário com e-mail e senha",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSessionDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Refresh token inválido ou expirado"
+          }
+        },
+        "summary": "Renovar sessão com refresh token (rotação)",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "operationId": "AuthController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Retornar usuário autenticado",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoutResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Encerrar sessão e invalidar tokens ativos",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/categories": {
+      "post": {
+        "operationId": "CategoryController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCategoryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Criar categoria",
+        "tags": [
+          "Category"
+        ]
+      },
+      "get": {
+        "operationId": "CategoryController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CategoryResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Listar categorias do usuário autenticado",
+        "tags": [
+          "Category"
+        ]
+      }
+    },
+    "/categories/{id}": {
+      "put": {
+        "operationId": "CategoryController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCategoryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Atualizar categoria do usuário autenticado",
+        "tags": [
+          "Category"
+        ]
+      },
+      "delete": {
+        "operationId": "CategoryController_delete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteCategoryResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Excluir categoria do usuário autenticado",
+        "tags": [
+          "Category"
+        ]
+      }
+    },
+    "/payment-methods": {
+      "get": {
+        "operationId": "PaymentMethodController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PaymentMethodResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Listar formas de pagamento",
+        "tags": [
+          "PaymentMethod"
+        ]
+      }
+    },
+    "/financial-records": {
+      "post": {
+        "operationId": "FinancialRecordController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFinancialRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FinancialRecordResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Criar lançamento financeiro (com geração automática de parcelas nos meses seguintes)",
+        "tags": [
+          "FinancialRecord"
+        ]
+      },
+      "get": {
+        "operationId": "FinancialRecordController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "perPage",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "year",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 2026,
+              "type": "number"
+            }
+          },
+          {
+            "name": "month",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 12,
+              "example": 3,
+              "type": "number"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "expense",
+              "type": "string",
+              "enum": [
+                "income",
+                "expense"
+              ]
+            }
+          },
+          {
+            "name": "paid",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "categoryId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "paymentMethodId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 2,
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "aluguel",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListFinancialRecordsResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Listar lançamentos do usuário autenticado com filtros, paginação e soma total sem paginação",
+        "tags": [
+          "FinancialRecord"
+        ]
+      }
+    },
+    "/financial-records/dashboard": {
+      "get": {
+        "operationId": "FinancialRecordController_dashboard",
+        "parameters": [
+          {
+            "name": "year",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": 2026,
+              "type": "number"
+            }
+          },
+          {
+            "name": "month",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 12,
+              "example": 3,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancialDashboardResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Dashboard financeiro por ano e mês opcional do usuário autenticado",
+        "tags": [
+          "FinancialRecord"
+        ]
+      }
+    },
+    "/financial-records/duplicate-month": {
+      "post": {
+        "operationId": "FinancialRecordController_duplicateMonth",
+        "parameters": [
+          {
+            "name": "referenceYear",
+            "required": true,
+            "in": "query",
+            "description": "Ano do mês de referência (ex: 2026)",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "referenceMonth",
+            "required": true,
+            "in": "query",
+            "description": "Mês de referência (1-12)",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "targetYear",
+            "required": true,
+            "in": "query",
+            "description": "Ano do mês de destino (ex: 2026)",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "targetMonth",
+            "required": true,
+            "in": "query",
+            "description": "Mês de destino (1-12)",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FinancialRecordResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Duplicar lançamentos sem parcelas de um mês para outro (registros recorrentes)",
+        "tags": [
+          "FinancialRecord"
+        ]
+      }
+    },
+    "/financial-records/{id}": {
+      "put": {
+        "operationId": "FinancialRecordController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateFinancialRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancialRecordResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Atualizar um lançamento do usuário autenticado",
+        "tags": [
+          "FinancialRecord"
+        ]
+      },
+      "delete": {
+        "operationId": "FinancialRecordController_delete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteFinancialRecordResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Excluir um lançamento do usuário autenticado",
+        "tags": [
+          "FinancialRecord"
+        ]
+      }
+    },
+    "/financial-records/{id}/status": {
+      "patch": {
+        "operationId": "FinancialRecordController_patchStatusById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchFinancialRecordStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancialRecordResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Alterar status de pagamento de um lançamento por ID",
+        "tags": [
+          "FinancialRecord"
+        ]
+      }
+    },
+    "/financial-records/status/many": {
+      "patch": {
+        "operationId": "FinancialRecordController_patchStatusMany",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchManyFinancialRecordStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchManyFinancialRecordStatusResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token JWT inválido"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Alterar status de pagamento em lote por lista de IDs",
+        "tags": [
+          "FinancialRecord"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "API Financeiro",
+    "description": "API para gerenciamento financeiro pessoal",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Marcos Silva",
+            "description": "Nome completo do usuário"
+          },
+          "email": {
+            "type": "string",
+            "example": "marcos@email.com",
+            "description": "E-mail único do usuário"
+          },
+          "password": {
+            "type": "string",
+            "example": "Forte@123",
+            "description": "Senha forte: mínimo 8 caracteres, com maiúscula, minúscula, número e símbolo"
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "password"
+        ]
+      },
+      "AuthUserDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Marcos Silva"
+          },
+          "email": {
+            "type": "string",
+            "example": "marcos@email.com"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email"
+        ]
+      },
+      "AuthSessionDto": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.access.payload.signature"
+          },
+          "refreshToken": {
+            "type": "string",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.refresh.payload.signature"
+          },
+          "tokenType": {
+            "type": "string",
+            "example": "Bearer"
+          },
+          "expiresIn": {
+            "type": "number",
+            "example": 3600
+          },
+          "user": {
+            "$ref": "#/components/schemas/AuthUserDto"
+          }
+        },
+        "required": [
+          "accessToken",
+          "refreshToken",
+          "tokenType",
+          "expiresIn",
+          "user"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "marcos@email.com",
+            "description": "E-mail de acesso"
+          },
+          "password": {
+            "type": "string",
+            "example": "Forte@123",
+            "description": "Senha de acesso"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "RefreshTokenDto": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "description": "Refresh token JWT válido emitido no login ou registro",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.refresh.payload.signature"
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
+      "MeResponseDto": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/AuthUserDto"
+          }
+        },
+        "required": [
+          "user"
+        ]
+      },
+      "LogoutResponseDto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Sessão encerrada com sucesso"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "CreateCategoryDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Alimentação",
+            "description": "Nome da categoria"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "CategoryResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Alimentação"
+          },
+          "userId": {
+            "type": "number",
+            "example": 1
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-03-25T10:00:00.000Z"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-03-25T10:00:00.000Z"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "userId",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "UpdateCategoryDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Mercado",
+            "description": "Novo nome da categoria"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "DeleteCategoryResponseDto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Categoria removida com sucesso"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "PaymentMethodResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Cartão de crédito"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-03-25T10:00:00.000Z"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-03-25T10:00:00.000Z"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "CreateFinancialRecordDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Parcela notebook"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "income",
+              "expense"
+            ],
+            "example": "expense"
+          },
+          "amount": {
+            "type": "number",
+            "example": 350.5
+          },
+          "description": {
+            "type": "string",
+            "example": "Compra de notebook para trabalho"
+          },
+          "installmentsTotal": {
+            "type": "number",
+            "example": 12,
+            "default": 1
+          },
+          "date": {
+            "type": "string",
+            "example": "2026-03-25T00:00:00.000Z"
+          },
+          "expireAt": {
+            "type": "string",
+            "example": "2026-04-10T00:00:00.000Z"
+          },
+          "categoryId": {
+            "type": "number",
+            "example": 1
+          },
+          "paymentMethodId": {
+            "type": "number",
+            "example": 1
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "amount",
+          "description",
+          "installmentsTotal",
+          "date",
+          "categoryId",
+          "paymentMethodId"
+        ]
+      },
+      "FinancialRecordResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "example": "Parcela notebook"
+          },
+          "type": {
+            "type": "string",
+            "example": "expense"
+          },
+          "amount": {
+            "type": "number",
+            "example": 350.5
+          },
+          "description": {
+            "type": "string",
+            "example": "Compra de notebook para trabalho"
+          },
+          "installmentsTotal": {
+            "type": "number",
+            "example": 12
+          },
+          "installmentNumber": {
+            "type": "number",
+            "example": 1
+          },
+          "installmentGroup": {
+            "type": "string",
+            "example": "f2095cb2-657f-4cc6-b214-0bf85904ca40"
+          },
+          "date": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-03-25T00:00:00.000Z"
+          },
+          "expireAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-04-10T00:00:00.000Z"
+          },
+          "paid": {
+            "type": "boolean",
+            "example": false
+          },
+          "paidAt": {
+            "type": "object",
+            "example": null
+          },
+          "categoryId": {
+            "type": "number",
+            "example": 1
+          },
+          "paymentMethodId": {
+            "type": "number",
+            "example": 1
+          },
+          "userId": {
+            "type": "number",
+            "example": 1
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-03-25T00:00:00.000Z"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-03-25T00:00:00.000Z"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "type",
+          "amount",
+          "description",
+          "installmentsTotal",
+          "installmentNumber",
+          "date",
+          "paid",
+          "categoryId",
+          "paymentMethodId",
+          "userId",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "FinancialDashboardResponseDto": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "number",
+            "example": 2026
+          },
+          "month": {
+            "type": "number",
+            "example": 3
+          },
+          "totalIncome": {
+            "type": "number",
+            "example": 15000
+          },
+          "totalExpense": {
+            "type": "number",
+            "example": 8300.5
+          },
+          "balance": {
+            "type": "number",
+            "example": 6699.5
+          },
+          "paidAmount": {
+            "type": "number",
+            "example": 5200
+          },
+          "pendingAmount": {
+            "type": "number",
+            "example": 3100.5
+          },
+          "recordsCount": {
+            "type": "number",
+            "example": 24
+          },
+          "paidRecordsCount": {
+            "type": "number",
+            "example": 12
+          },
+          "pendingRecordsCount": {
+            "type": "number",
+            "example": 12
+          }
+        },
+        "required": [
+          "year",
+          "totalIncome",
+          "totalExpense",
+          "balance",
+          "paidAmount",
+          "pendingAmount",
+          "recordsCount",
+          "paidRecordsCount",
+          "pendingRecordsCount"
+        ]
+      },
+      "FinancialRecordListMetaDto": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "number",
+            "example": 1
+          },
+          "perPage": {
+            "type": "number",
+            "example": 10
+          },
+          "totalItems": {
+            "type": "number",
+            "example": 35
+          },
+          "totalPages": {
+            "type": "number",
+            "example": 4
+          },
+          "totalAmount": {
+            "type": "number",
+            "example": 12450.75
+          }
+        },
+        "required": [
+          "page",
+          "perPage",
+          "totalItems",
+          "totalPages",
+          "totalAmount"
+        ]
+      },
+      "ListFinancialRecordsResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FinancialRecordResponseDto"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/FinancialRecordListMetaDto"
+          }
+        },
+        "required": [
+          "items",
+          "meta"
+        ]
+      },
+      "UpdateFinancialRecordDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Parcela notebook"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "income",
+              "expense"
+            ],
+            "example": "expense"
+          },
+          "amount": {
+            "type": "number",
+            "example": 350.5
+          },
+          "description": {
+            "type": "string",
+            "example": "Compra de notebook para trabalho"
+          },
+          "date": {
+            "type": "string",
+            "example": "2026-03-25T00:00:00.000Z"
+          },
+          "expireAt": {
+            "type": "string",
+            "example": "2026-04-10T00:00:00.000Z"
+          },
+          "categoryId": {
+            "type": "number",
+            "example": 1
+          },
+          "paymentMethodId": {
+            "type": "number",
+            "example": 1
+          }
+        },
+        "required": [
+          "title",
+          "type",
+          "amount",
+          "description",
+          "date",
+          "categoryId",
+          "paymentMethodId"
+        ]
+      },
+      "PatchFinancialRecordStatusDto": {
+        "type": "object",
+        "properties": {
+          "paid": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": [
+          "paid"
+        ]
+      },
+      "PatchManyFinancialRecordStatusDto": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "example": [
+              1,
+              2,
+              3
+            ],
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "paid": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": [
+          "ids",
+          "paid"
+        ]
+      },
+      "PatchManyFinancialRecordStatusResponseDto": {
+        "type": "object",
+        "properties": {
+          "updatedCount": {
+            "type": "number",
+            "example": 3
+          }
+        },
+        "required": [
+          "updatedCount"
+        ]
+      },
+      "DeleteFinancialRecordResponseDto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Lançamento financeiro removido com sucesso"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      }
+    }
+  }
+}
